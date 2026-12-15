@@ -1,43 +1,37 @@
 # FDLAS — Flight Dynamics & Landing Analysis System
 
-**FDLAS is the first aviation-domain engineering module in a broader development-simulator initiative.**
+**FDLAS is the project.** FlightGear, with its SimGear libraries, is the initial development and simulation environment we use to build and test FDLAS. It is a toolchain/runtime choice—not a change in FDLAS's identity or scope.
 
-Initial development is **FlightGear-first**. We will use FlightGear as the aircraft simulation runtime, build a read-only telemetry and experiment workflow, and develop repeatable flight-dynamics and landing-analysis capabilities before investing in physical recorder hardware.
-
-The longer-term direction is the **SimGear Development Environment (SGDE)**: a reusable simulator and engineering workbench for modeling, integrating, testing, and analyzing inventions across aviation and other domains. FDLAS is the first proving ground—not the entire platform.
-
-> **Naming note:** FlightGear already includes an upstream software library named SimGear. SGDE is a working label for our broader development environment, not that library or an official FlightGear component. Choose a distinct public name before release.
+The immediate objective is to develop and validate FDLAS flight-data acquisition, telemetry handling, flight-event detection, replay, and takeoff/landing analysis using repeatable FlightGear scenarios. Physical recorder hardware is a separate, optional path and is not required for the current software work.
 
 > **Project status:** early architecture and software foundation. No flight-test validation, aircraft approval, or certified function is claimed.
 
 ## Project boundaries
 
-| Project | Responsibility |
+| Component | Responsibility |
 |---|---|
-| **SGDE (future platform)** | Shared project/workspace model, scenario and experiment orchestration, common telemetry/replay/validation/reporting services, model/plugin interfaces |
-| **FDLAS software (this repository)** | FlightGear adapter, aviation telemetry semantics, takeoff/landing analysis, replay and reports |
-| **FDLAS hardware (optional)** | Physical sensors, embedded acquisition, PCB, firmware, power, storage, enclosure, calibration and bench validation |
+| **FDLAS software (this repository)** | FlightGear data adapter, aviation telemetry semantics, data validation, event detection, replay, visualization, analysis, and reports |
+| **FDLAS hardware (separate, optional repository)** | Physical sensors, embedded acquisition, PCB, firmware, power, storage, enclosure, calibration, and bench validation |
 
-The first development milestones require **no hardware purchase**. FlightGear is the initial data source. Hardware is a later optional path for comparing simulation data with physical measurements.
+FlightGear/SimGear provide the development and simulation environment for the initial implementation. FDLAS remains the system being developed. No separate general-purpose simulator platform is part of the current FDLAS scope.
 
 ## Start here
 
-- [SGDE platform vision](docs/platform-vision.md)
 - [FDLAS software architecture](docs/architecture.md)
 - [FDLAS roadmap](docs/roadmap.md)
 - [Telemetry contract](docs/telemetry-contract.md)
 - [Telemetry JSON Schema](schemas/telemetry-v0.1.schema.json)
 - [FDLAS hardware project](https://github.com/CosmicIndustries/FDLAS-Hardware)
 
-## FlightGear-first development
+## FlightGear development workflow
 
-1. Pin the FlightGear build and target PA28 configuration.
+1. Pin the FlightGear build and target PA28 configuration used for development.
 2. Inspect actual Property Tree values, units, update rates, and simulation-time semantics.
 3. Build a read-only telemetry adapter.
 4. Capture canonical JSONL data with scenario and run metadata.
 5. Replay and visualize deterministic scenarios.
 6. Implement and regression-test takeoff, touchdown, bounce, and rollout analysis.
-7. Extract reusable experiment tooling only after the first vertical slice works.
+7. Keep simulator-originated values explicitly labeled as simulated data.
 
 The adapter must preserve source values and distinguish simulated state from physical sensor measurements.
 
