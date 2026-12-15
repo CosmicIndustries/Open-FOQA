@@ -90,3 +90,14 @@ Any installation or connection to an actual aircraft must be reviewed and approv
 
 This repository began as a fork of [JA3297/Open-FOQA](https://github.com/JA3297/Open-FOQA). The upstream repository's initial contents were a project concept/placeholder rather than a functioning acquisition and analysis implementation. FDLAS is being developed as a distinct software project; upstream history and the existing license file are retained.
 
+
+
+## Upstream Open-FOQA audit
+
+The upstream repository was inspected before retaining or replacing content. Its tracked tree contains only `.gitattributes`, `.gitignore`, `LICENSE`, and `README.md`; the complete visible history contains two commits (initial commit and a README update). There are no source modules, hardware design files, firmware, sample datasets, or executable analysis pipeline to reuse.
+
+Useful inherited material is therefore limited to the original project concept and its proposed division between acquisition hardware and analysis software. The README's claims about high-rate logging, CSV/JSON export, wireless upload, and FOQA analysis are aspirations, not demonstrated implementation in that repository.
+
+The CC0 file is retained with the fork. It does not automatically grant rights to third-party trademarks, patents, or materials that may be referenced in future work.
+
+Upstream: https://github.com/JA3297/Open-FOQA
