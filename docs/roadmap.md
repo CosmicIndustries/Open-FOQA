@@ -5,6 +5,7 @@ FDLAS is the project being developed. FlightGear/SimGear provide the initial dev
 ## Phase 0 — Foundation
 - [x] Establish software/hardware repository boundary.
 - [x] Define initial architecture and telemetry contract draft.
+- [x] Specify UTC, native-source, monotonic, simulation, and mission-relative time domains.
 - [x] Add machine-readable telemetry schema.
 - [x] Add schema validation tests and representative fixtures.
 - [x] Add GitHub Actions test workflow.
@@ -16,9 +17,9 @@ FDLAS is the project being developed. FlightGear/SimGear provide the initial dev
 - [ ] Inspect actual Property Tree fields, units, and update rates.
 - [ ] Define deterministic scenario setup and run metadata.
 - [ ] Build a read-only FlightGear adapter.
-- [ ] Capture timestamped simulator state and source metadata.
+- [ ] Capture UTC acquisition timestamps alongside native FlightGear simulation time and source metadata.
 - [ ] Export canonical JSONL records.
-- [ ] Validate ordering, units, missing values, and timing gaps.
+- [ ] Validate ordering, units, missing values, timing gaps, clock discontinuities, and synchronization uncertainty.
 - [ ] Build a deterministic replay fixture from a controlled scenario.
 - [ ] Plot synchronized channels and compare repeated runs.
 
