@@ -72,7 +72,9 @@ Sensor placement is material: a panel- or cabin-mounted IMU can measure rotation
 
 ## 5. Sampling and time
 
-Do not hard-code one universal sample rate. Preserve each source's native rate and timestamps. Processing stages may resample only when the method, target rate, and interpolation policy are recorded. Detect gaps and clock discontinuities rather than concealing them. FlightGear simulation time must not be conflated with wall-clock UTC.
+Do not hard-code one universal sample rate. Preserve each source's native rate and timestamps. Processing stages may resample only when the method, target rate, and interpolation policy are recorded. Detect gaps and clock discontinuities rather than concealing them.
+
+FDLAS uses UTC as a common record-correlation reference, but preserves native source time and clock provenance. Use monotonic time for durations and latency, FlightGear simulation time for deterministic simulator replay, and mission elapsed time only relative to a declared session origin. Do not conflate these domains. Record clock source, synchronization state, UTC mapping uncertainty, and mapping method when known. Keep raw timestamps immutable; any aligned timeline is derived and auditable. See [Timekeeping and Clock Provenance](timekeeping.md).
 
 ## 6. Hardware boundary
 
