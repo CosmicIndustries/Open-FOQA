@@ -2,7 +2,7 @@
 
 ## 1. System role and development environment
 
-FDLAS is the system being developed: a flight-dynamics data acquisition and analysis system focused initially on takeoff, landing, and associated aircraft-motion events.
+FDLAS is the system being developed: a flight-dynamics acquisition, loads-analysis, and event-analysis system focused on aircraft motion and loading across takeoff, flight, landing, and rollout.
 
 FlightGear, including the SimGear libraries it uses, is the initial development and simulation environment. It supplies repeatable simulated aircraft state for developing and testing FDLAS. It is not a separate FDLAS product objective, and FDLAS is not being redefined as a general-purpose simulator platform.
 
