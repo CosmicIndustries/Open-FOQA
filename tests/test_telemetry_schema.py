@@ -95,6 +95,43 @@ def test_null_is_not_used_for_required_timestamp(validator):
     assert not validator.is_valid(record)
 
 
+def test_time_provenance_record_is_valid(validator):
+    record = valid_record()
+    record["time"] = {
+        "clock_id": "fg-run-001",
+        "clock_source": "flightgear_simulation",
+        "timescale": "SIMULATION",
+        "source_timestamp_ns": 12_500_000_000,
+        "simulation_time_s": 12.5,
+        "mission_elapsed_s": 12.5,
+        "synchronization_state": "not_applicable",
+        "mapping_method": "simulator-run-clock",
+    }
+    assert validator.is_valid(record)
+
+
+def test_invalid_time_provenance_is_rejected(validator):
+    record = valid_record()
+    record["time"] = {
+        "clock_source": "sunny_clock",
+        "timescale": "SIMULATION",
+        "uncertainty_ns": -1,
+    }
+    assert not validator.is_valid(record)
+
+
+def test_utc_timestamp_remains_distinct_from_simulation_time(validator):
+    record = valid_record()
+    record["time"] = {
+        "clock_source": "flightgear_simulation",
+        "timescale": "SIMULATION",
+        "simulation_time_s": 42.0,
+        "synchronization_state": "not_applicable",
+    }
+    assert validator.is_valid(record)
+    assert record["timestamp_ns"] == 1_800_000_000_000_000_000
+
+
 def test_unknown_optional_nested_metadata_is_tolerated(validator):
     record = valid_record()
     record["source"]["adapter_build"] = "test-build"
