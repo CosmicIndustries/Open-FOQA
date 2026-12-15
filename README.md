@@ -1,8 +1,12 @@
+
+
 # FDLAS — Flight Dynamics & Landing Analysis System
 
 **FDLAS is the project.** FlightGear, with its SimGear libraries, is the initial development and simulation environment we use to build and test FDLAS. It is a toolchain/runtime choice—not a change in FDLAS's identity or scope.
 
 The immediate objective is to develop and validate FDLAS flight-data acquisition, telemetry handling, flight-event detection, replay, and takeoff/landing analysis using repeatable FlightGear scenarios. Physical recorder hardware is a separate, optional path and is not required for the current software work.
+<br>
+<img width="1536" height="1024" alt="FDLAS Flight Dynamics and Landing Analysis" src="https://github.com/user-attachments/assets/254b285c-518b-4a06-970f-5e5c517261aa" />
 
 > **Project status:** early architecture and software foundation. No flight-test validation, aircraft approval, or certified function is claimed.
 
@@ -53,3 +57,6 @@ FlightGear output is simulated data, not a measurement of a real aircraft. Physi
 ## Origin and attribution
 
 This repository began as a fork of [JA3297/Open-FOQA](https://github.com/JA3297/Open-FOQA). The upstream tree contains only repository metadata, a license, and a README; it provides no reusable source modules, firmware, hardware design, sample datasets, or executable analysis pipeline. Its proposed logging and FOQA features are aspirations, not demonstrated implementation. Upstream history and the existing license file are retained.
+
+
+<img width="1536" height="1024" alt="FDLAS Flight Dynamics and Ground Cycle Analysis" src="https://github.com/user-attachments/assets/ead4c7b4-2da2-479f-990b-8d3fcc0e2781" />
