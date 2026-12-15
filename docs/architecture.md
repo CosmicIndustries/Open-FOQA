@@ -1,12 +1,12 @@
 # FDLAS Software Architecture
 
-## 1. Role in the wider development simulator
+## 1. System role and development environment
 
-FDLAS is the first aviation-domain module in the broader **SimGear Development Environment (SGDE)** direction: a reusable development simulator intended to support engineering experiments across multiple invention domains.
+FDLAS is the system being developed: a flight-dynamics data acquisition and analysis system focused initially on takeoff, landing, and associated aircraft-motion events.
 
-The initial implementation is FlightGear-first. FlightGear provides the aircraft simulation runtime; FDLAS adds read-only telemetry acquisition, validation, replay, and flight-event analysis. The wider platform should be extracted incrementally from working capabilities rather than built as a speculative framework.
+FlightGear, including the SimGear libraries it uses, is the initial development and simulation environment. It supplies repeatable simulated aircraft state for developing and testing FDLAS. It is not a separate FDLAS product objective, and FDLAS is not being redefined as a general-purpose simulator platform.
 
-See [SGDE Platform Vision](platform-vision.md). Naming note: FlightGear already has an upstream library named SimGear; SGDE is a working label for the broader development environment, not that library or an official FlightGear component.
+The immediate implementation is FlightGear-first: read-only telemetry acquisition, validation, replay, and flight-event analysis. Keep the FlightGear integration behind an adapter so FDLAS analysis logic remains testable against recorded fixtures.
 
 ## 2. Design principle
 
@@ -16,7 +16,7 @@ Separate acquisition from interpretation. Each source adapter translates its sou
 FlightGear Property Tree ──> FlightGear adapter ──┐
                                                   ├─> Canonical telemetry
 FDLAS hardware recorder ───> Device adapter ─────┘
-       (separate repository)                         |
+       (separate repository; optional)             |
                                                     v
                                       Validation / normalization
                                                     |
@@ -38,7 +38,7 @@ FDLAS hardware recorder ───> Device adapter ─────┘
 
 Initial adapters:
 - `flightgear`: FlightGear Property Tree / Nasal bridge; first implementation priority.
-- `fdlas_device`: recorder file or stream ingestion; future and not required for initial FlightGear work.
+- `fdlas_device`: recorder file or stream ingestion; optional future implementation.
 
 ### Telemetry contract
 
@@ -78,13 +78,19 @@ Do not hard-code one universal sample rate. Preserve each source's native rate a
 
 The separate [FDLAS Hardware repository](https://github.com/CosmicIndustries/FDLAS-Hardware) owns sensor drivers, embedded acquisition, device-side calibration, clocking, power, storage, electronics, PCB, enclosure, and mounting documentation.
 
-This software repository owns device protocol adapters and flight-event interpretation. Hardware is not required for the initial FlightGear-first development phase.
+This software repository owns device protocol adapters and flight-event interpretation. Physical hardware is optional and is not required for the current FlightGear-based software milestones.
 
-Useful hardware pages: [architecture](https://github.com/CosmicIndustries/FDLAS-Hardware/blob/main/docs/architecture.md), [requirements](https://github.com/CosmicIndustries/FDLAS-Hardware/blob/main/docs/requirements.md), [test plan](https://github.com/CosmicIndustries/FDLAS-Hardware/blob/main/docs/test-plan.md), [bench validation](https://github.com/CosmicIndustries/FDLAS-Hardware/blob/main/docs/bench-validation.md), and [prototype selection](https://github.com/CosmicIndustries/FDLAS-Hardware/blob/main/docs/prototype-selection.md).
+## 7. Development and validation sequence
 
-## 7. SGDE relationship
+1. Establish a known FlightGear build, aircraft configuration, and repeatable scenario.
+2. Inspect actual Property Tree fields, units, rates, and timing behavior.
+3. Implement and test the read-only FlightGear adapter.
+4. Capture and validate canonical telemetry records.
+5. Build deterministic replay and synchronized visualization.
+6. Implement takeoff, touchdown, bounce, and rollout analysis with regression fixtures.
+7. Compare repeated runs and document simulator/configuration limitations.
 
-Shared capabilities that prove reusable—scenario manifests, experiment orchestration, telemetry envelopes, replay services, and model/plugin interfaces—may later move into a dedicated SGDE platform repository. FDLAS-specific flight semantics and event analysis remain here. First priority is a working FlightGear vertical slice, not premature framework extraction.
+Do not claim that schema tests validate the FlightGear adapter or the physical meaning of mapped properties. Those require separate integration and semantic tests.
 
 ## 8. Safety boundary
 
