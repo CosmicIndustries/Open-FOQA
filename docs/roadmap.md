@@ -1,8 +1,6 @@
 # FDLAS Roadmap
 
-FDLAS is the first aviation-domain module in the broader SimGear Development Environment (SGDE) direction. Initial development is **FlightGear-first**; physical recorder hardware is deferred and optional.
-
-See [SGDE Platform Vision](platform-vision.md) for the cross-domain development simulator strategy.
+FDLAS is the project being developed. FlightGear/SimGear provide the initial development and simulation environment; they are not a separate platform deliverable. The current priority is a working FDLAS software path using repeatable FlightGear scenarios. Physical recorder hardware is deferred and optional.
 
 ## Phase 0 — Foundation
 - [x] Establish software/hardware repository boundary.
@@ -13,9 +11,9 @@ See [SGDE Platform Vision](platform-vision.md) for the cross-domain development 
 - [x] Record upstream provenance and project license review.
 - [ ] Review telemetry semantics against actual FlightGear Property Tree values.
 
-## Phase 1 — FlightGear-first vertical slice
+## Phase 1 — FlightGear integration
 - [ ] Pin the FlightGear version/build and target PA28 configuration.
-- [ ] Inspect actual Property Tree fields and update rates.
+- [ ] Inspect actual Property Tree fields, units, and update rates.
 - [ ] Define deterministic scenario setup and run metadata.
 - [ ] Build a read-only FlightGear adapter.
 - [ ] Capture timestamped simulator state and source metadata.
@@ -33,12 +31,12 @@ See [SGDE Platform Vision](platform-vision.md) for the cross-domain development 
 - [ ] Attach detector version, confidence, and data-quality status to each event.
 - [ ] Add regression scenarios for event detectors.
 
-## Phase 3 — Experiment framework extraction
-- [ ] Define scenario manifests and parameter sets.
-- [ ] Record model/configuration versions, initial conditions, environment, and run provenance.
-- [ ] Add repeatable parameter sweeps and result comparison.
-- [ ] Separate generic experiment orchestration from aviation-specific analysis.
-- [ ] Validate the abstraction against one non-aviation invention model before committing to a platform API.
+## Phase 3 — FDLAS analysis and reporting
+- [ ] Define event metrics and report formats for takeoff, touchdown, bounce, and rollout.
+- [ ] Add synchronized plots and event timelines.
+- [ ] Compare repeated runs and aircraft/configuration variants.
+- [ ] Record assumptions, limitations, and data-quality warnings in reports.
+- [ ] Validate analysis against controlled simulator scenarios and documented expected behavior.
 
 ## Phase 4 — Optional recorder integration
 - [ ] Finalize hardware-to-software transport/file protocol.
@@ -49,18 +47,11 @@ See [SGDE Platform Vision](platform-vision.md) for the cross-domain development 
 
 Hardware is not a prerequisite for Phases 1–3.
 
-## Phase 5 — Broader development simulator
-- [ ] Extract stable shared runtime and plugin interfaces.
-- [ ] Add project/workspace and component model organization.
-- [ ] Add common experiment, telemetry, replay, and reporting services.
-- [ ] Define adapters for additional simulation engines and engineering solvers.
-- [ ] Add a second domain module to test domain neutrality.
-- [ ] Establish software-in-the-loop and hardware-in-the-loop boundaries.
-
-## Non-goals for the initial FlightGear milestone
+## Non-goals for the current FDLAS milestones
+- No general-purpose engineering simulator platform.
 - No certified or airworthiness claim.
 - No universal hard-landing threshold.
 - No assumption that cockpit-mounted IMU measurements equal CG loads.
 - No direct aircraft-system control or write access.
 - No hardware purchase dependency.
-- No premature generic framework before a working aviation vertical slice.
+- No premature abstraction beyond what FDLAS requires.
