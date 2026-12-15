@@ -23,16 +23,14 @@ This repository is the software side of FDLAS. The physical recorder, sensor ele
 | **FDLAS software** (this repository) | Adapters, telemetry contract, ingestion, event detection, analysis, replay, visualization, reporting, tests |
 | **FDLAS hardware** (separate repository) | Sensor selection, electronics, PCB, firmware, power, storage, enclosure, mounting, calibration procedures, bench validation |
 
-The hardware recorder should acquire, timestamp, calibrate, validate, and store or transmit measurements. Flight-event interpretation and analysis belong here in the software repository.
+Hardware acquires, timestamps, calibrates, validates, and stores or transmits measurements. Flight-event interpretation and analysis belong in this software repository.
 
 ## Acquisition sources
 
 ### FlightGear
-
 The initial adapter will read FlightGear's Property Tree and emit canonical FDLAS telemetry. It must preserve source values and clearly distinguish simulated state from physical sensor measurements.
 
 ### External recorder
-
 A hardware adapter will ingest recorded or streamed telemetry from the separate FDLAS hardware project. The transport may evolve; the canonical schema is the stable boundary.
 
 ## Initial analysis scope
@@ -48,37 +46,39 @@ Severity labels and operational thresholds must be aircraft- and context-specifi
 
 ## Coordinate and measurement conventions
 
-The canonical body frame is **FRD**:
-
-- **X:** forward
-- **Y:** right
-- **Z:** down
+The canonical body frame is **FRD**: X forward, Y right, Z down.
 
 Raw accelerometer output is specific force, not automatically gravity-compensated linear acceleration. Gyroscopes report angular rate, not attitude. Attitude and earth-frame quantities are derived products and must identify their estimator, frame, and validity.
 
 Units are SI by default unless a field explicitly declares otherwise. Timestamps are UTC Unix epoch nanoseconds where available; adapters must document clock source and synchronization quality.
 
+## Validation status
+
+The draft v0.1 telemetry schema has structural tests covering valid records, required fields, coordinate-frame declarations, vector dimensions, timestamp bounds, geographic bounds, and rejection of malformed records. Run locally with:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q
+```
+
+GitHub Actions is configured to run the test suite on pushes and pull requests to `main`. A green CI run is required before treating the test suite as continuously verified. These tests validate schema structure only; they do not validate physical sensor behavior, timing accuracy, coordinate transformations, or flight-event algorithms.
+
 ## Repository map
 
 ```text
 .
+├── .github/workflows/tests.yml
 ├── docs/
 │   ├── architecture.md
 │   ├── telemetry-contract.md
 │   └── roadmap.md
 ├── schemas/
 │   └── telemetry-v0.1.schema.json
-├── src/
-│   └── fdlas/
-│       └── __init__.py
+├── src/fdlas/
 ├── tests/
-├── pyproject.toml
-└── README.md
+│   └── test_telemetry_schema.py
+└── pyproject.toml
 ```
-
-## Development status
-
-See [docs/roadmap.md](docs/roadmap.md) for staged milestones and [docs/architecture.md](docs/architecture.md) for system boundaries.
 
 ## Safety and intended use
 
@@ -89,8 +89,6 @@ Any installation or connection to an actual aircraft must be reviewed and approv
 ## Origin and attribution
 
 This repository began as a fork of [JA3297/Open-FOQA](https://github.com/JA3297/Open-FOQA). The upstream repository's initial contents were a project concept/placeholder rather than a functioning acquisition and analysis implementation. FDLAS is being developed as a distinct software project; upstream history and the existing license file are retained.
-
-
 
 ## Upstream Open-FOQA audit
 
