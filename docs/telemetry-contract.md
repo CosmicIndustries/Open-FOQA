@@ -1,8 +1,6 @@
 # Telemetry Contract — Draft v0.1
 
-This document establishes the first shared interface for FDLAS. The first producer is FlightGear simulation telemetry. A future independent FDLAS recorder may also map into this contract. The broader SGDE platform may later define a domain-neutral telemetry envelope while FDLAS retains aviation-specific semantics.
-
-See [SGDE Platform Vision](platform-vision.md) and [FDLAS Software Architecture](architecture.md).
+This document establishes the first shared interface for FDLAS. The first producer is FlightGear simulation telemetry. A future independent FDLAS recorder may also map into this contract. See [FDLAS Software Architecture](architecture.md).
 
 ## Contract requirements
 - Every record declares a schema version and source.
