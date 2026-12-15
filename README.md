@@ -25,6 +25,7 @@ FlightGear/SimGear provide the development and simulation environment for the in
 - [FDLAS roadmap](docs/roadmap.md)
 - [Telemetry contract](docs/telemetry-contract.md)
 - [Telemetry JSON Schema](schemas/telemetry-v0.1.schema.json)
+- [Timekeeping and clock provenance](docs/timekeeping.md)
 - [FDLAS hardware project](https://github.com/CosmicIndustries/FDLAS-Hardware)
 
 ## FlightGear development workflow
