@@ -1,12 +1,12 @@
 
 
-# FDLAS — Flight Dynamics & Landing Analysis System
+# FDLAS — Flight Dynamics and Loads Analysis System
 
 **FDLAS is the project.** FlightGear, with its SimGear libraries, is the initial development and simulation environment we use to build and test FDLAS. It is a toolchain/runtime choice—not a change in FDLAS's identity or scope.
 
 The immediate objective is to develop and validate FDLAS flight-data acquisition, telemetry handling, flight-event detection, replay, and takeoff/landing analysis using repeatable FlightGear scenarios. Physical recorder hardware is a separate, optional path and is not required for the current software work.
 <br>
-<img width="1536" height="1024" alt="FDLAS Flight Dynamics and Landing Analysis" src="https://github.com/user-attachments/assets/254b285c-518b-4a06-970f-5e5c517261aa" />
+<img width="1536" height="1024" alt="FDLAS Flight Dynamics and Loads Analysis" src="https://github.com/user-attachments/assets/254b285c-518b-4a06-970f-5e5c517261aa" />
 
 > **Project status:** early architecture and software foundation. No flight-test validation, aircraft approval, or certified function is claimed.
 
