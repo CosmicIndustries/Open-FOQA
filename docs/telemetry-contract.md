@@ -30,6 +30,12 @@ An accelerometer measures specific force. Preserve raw values as `specific_force
 
 For physical sensor records, retain sensor model, serial/firmware version, sample rate, range, calibration version, mounting location/orientation, and clock source. For FlightGear records, retain simulator version, aircraft/model revision, scenario identifier, property source, simulation time, and run configuration. Until a session envelope exists, use sidecar metadata rather than dropping provenance.
 
+## Time and clock provenance
+
+`timestamp_ns` is the UTC Unix-epoch capture/ingestion timestamp when a UTC estimate is available. It is not an implicit conversion of a simulator or device clock. The optional top-level `time` object preserves source clock identity, source, timescale, native timestamp, optional simulation/mission-relative time, synchronization state, estimated UTC offset, uncertainty, and mapping method. Use monotonic or source-native time for elapsed intervals; use FlightGear simulation time for simulator event timing. Preserve raw source timestamps and express any corrected alignment as derived data. See [timekeeping.md](timekeeping.md) for the normative time-domain rules.
+
+The existing `quality.clock_uncertainty_ns` remains accepted for compatibility. New producers should use `time.uncertainty_ns` for uncertainty in the source-to-UTC mapping.
+
 ## Compatibility policy
 
 A breaking semantic change requires a new schema major version. Additive optional fields may be introduced in a minor version. Consumers must reject unsupported major versions and report unknown optional fields without failing unnecessarily.
