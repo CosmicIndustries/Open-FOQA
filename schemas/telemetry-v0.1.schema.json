@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cosmicindustries.github.io/fdlas/schemas/telemetry-v0.1.schema.json",
+  "title": "FDLAS Telemetry Record v0.1",
+  "description": "Canonical per-sample telemetry record. Body-frame vectors use FRD (forward, right, down).",
+  "type": "object",
+  "required": ["schema_version", "timestamp_ns", "source"],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "timestamp_ns": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "UTC Unix epoch timestamp in nanoseconds."
+    },
+    "source": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["flightgear", "fdlas_device", "imported", "other"]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firmware_version": {
+          "type": "string"
+        },
+        "adapter_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "aircraft": {
+      "type": "object",
+      "properties": {
+        "manufacturer": { "type": "string" },
+        "model": { "type": "string" },
+        "registration": { "type": "string" },
+        "configuration_id": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "flight_state": {
+      "type": "object",
+      "properties": {
+        "on_ground": { "type": ["boolean", "null"] },
+        "latitude_deg": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "longitude_deg": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "altitude_m": { "type": ["number", "null"] },
+        "ground_speed_mps": { "type": ["number", "null"], "minimum": 0 },
+        "indicated_airspeed_mps": { "type": ["number", "null"], "minimum": 0 },
+        "true_airspeed_mps": { "type": ["number", "null"], "minimum": 0 },
+        "vertical_speed_mps": { "type": ["number", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "imu": {
+      "type": "object",
+      "properties": {
+        "frame": { "const": "body_frd" },
+        "accelerometer": {
+          "type": "object",
+          "required": ["specific_force_mps2"],
+          "properties": {
+            "specific_force_mps2": {
+              "$ref": "#/$defs/vector3",
+              "description": "Raw or calibrated specific force, not gravity-compensated linear acceleration."
+            },
+            "range_g": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "saturated": { "type": ["boolean", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "gyroscope": {
+          "type": "object",
+          "required": ["angular_rate_rad_s"],
+          "properties": {
+            "angular_rate_rad_s": {
+              "$ref": "#/$defs/vector3",
+              "description": "Angular rate about body FRD axes."
+            },
+            "range_rad_s": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "saturated": { "type": ["boolean", "null"] }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "linear_acceleration_mps2": {
+          "$ref": "#/$defs/derived_vector3"
+        },
+        "attitude_euler_rad": {
+          "type": "object",
+          "required": ["value", "frame", "method"],
+          "properties": {
+            "value": { "$ref": "#/$defs/vector3" },
+            "frame": { "type": "string" },
+            "method": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": true
+        },
+        "normal_load_factor_g": {
+          "type": "object",
+          "required": ["value", "method"],
+          "properties": {
+            "value": { "type": "number" },
+            "method": { "type": "string", "minLength": 1 },
+            "valid": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "valid": { "type": "boolean" },
+        "flags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "clock_uncertainty_ns": { "type": ["integer", "null"], "minimum": 0 },
+        "sample_interval_ns": { "type": ["integer", "null"], "minimum": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "derived_vector3": {
+      "type": "object",
+      "required": ["value", "frame", "method"],
+      "properties": {
+        "value": { "$ref": "#/$defs/vector3" },
+        "frame": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
