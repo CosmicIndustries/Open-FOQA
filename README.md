@@ -26,6 +26,8 @@ FlightGear/SimGear provide the development and simulation environment for the in
 - [Telemetry contract](docs/telemetry-contract.md)
 - [Telemetry JSON Schema](schemas/telemetry-v0.1.schema.json)
 - [Timekeeping and clock provenance](docs/timekeeping.md)
+- [Event analysis](docs/event-analysis.md)
+- [FlightGear adapter](docs/flightgear-adapter.md)
 - [FDLAS hardware project](https://github.com/CosmicIndustries/FDLAS-Hardware)
 
 ## FlightGear development workflow
@@ -40,6 +42,22 @@ FlightGear/SimGear provide the development and simulation environment for the in
 
 The adapter must preserve source values and distinguish simulated state from physical sensor measurements.
 
+## Event analysis
+
+`fdlas` finds takeoffs (roll, rotation, lift-off), landings (touchdown, bounces, settling,
+rollout) and taxi stretches in a recording, and compares each with your own earlier ones. It
+applies no hard-landing threshold. See [event-analysis.md](docs/event-analysis.md).
+
+```bash
+python -m fdlas validate run.jsonl
+python -m fdlas analyze run.jsonl --history earlier-runs/ --json report.json
+```
+
+The FlightGear recorder that writes these files is the `mga-fdlas` add-on in
+[fgfs-mga](https://github.com/CosmicIndustries/fgfs-mga); see
+[flightgear-adapter.md](docs/flightgear-adapter.md) for its property map and what has been
+checked.
+
 ## Validation status
 
 The draft v0.1 telemetry schema has structural tests for representative valid records, required fields, coordinate-frame declarations, vector dimensions, timestamp bounds, geographic bounds, and malformed records. Run locally with:
@@ -49,7 +67,7 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-GitHub Actions runs the suite on pushes and pull requests to `main`. These tests validate schema structure only; they do not validate FlightGear field mappings, physical sensor behavior, timing accuracy, coordinate transformations, or event algorithms.
+GitHub Actions runs the suite on pushes and pull requests to `main`. The schema tests validate structure only. The event tests check the detectors against synthetic circuits with known truth and against one recorded FlightGear 2020.3 circuit. None of it validates physical sensor behavior, timing accuracy against a reference, or agreement with a real aircraft.
 
 ## Safety and intended use
 

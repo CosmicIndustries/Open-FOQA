@@ -13,27 +13,27 @@ FDLAS is the project being developed. FlightGear/SimGear provide the initial dev
 - [ ] Review telemetry semantics against actual FlightGear Property Tree values.
 
 ## Phase 1 — FlightGear integration
-- [ ] Pin the FlightGear version/build and target PA28 configuration.
-- [ ] Inspect actual Property Tree fields, units, and update rates.
-- [ ] Define deterministic scenario setup and run metadata.
-- [ ] Build a read-only FlightGear adapter.
-- [ ] Capture UTC acquisition timestamps alongside native FlightGear simulation time and source metadata.
-- [ ] Export canonical JSONL records.
-- [ ] Validate ordering, units, missing values, timing gaps, clock discontinuities, and synchronization uncertainty.
-- [ ] Build a deterministic replay fixture from a controlled scenario.
+- [ ] Pin the FlightGear version/build and target PA28 configuration. *(Adapter built and checked on FlightGear 2020.3 with the c172p; FlightGear 2024.1.7 with the PA-28-161 on the ROCK 5B+ still to check.)*
+- [x] Inspect actual Property Tree fields, units, and update rates. *(FlightGear 2020.3, JSBSim; see [flightgear-adapter.md](flightgear-adapter.md).)*
+- [ ] Define deterministic scenario setup and run metadata. *(Run metadata: `.meta.json` sidecar. Scenario: a scripted c172p circuit in fgfs-mga's headless test; FlightGear runs are repeatable, not bit-identical.)*
+- [x] Build a read-only FlightGear adapter. *(The `mga-fdlas` add-on in fgfs-mga.)*
+- [x] Capture UTC acquisition timestamps alongside native FlightGear simulation time and source metadata.
+- [x] Export canonical JSONL records.
+- [ ] Validate ordering, units, missing values, timing gaps, clock discontinuities, and synchronization uncertainty. *(Ordering, gaps, clock steps and missing values are checked; synchronization uncertainty is not estimated yet.)*
+- [ ] Build a deterministic replay fixture from a controlled scenario. *(A recorded FlightGear circuit is a regression fixture; replay is not built.)*
 - [ ] Plot synchronized channels and compare repeated runs.
 
 ## Phase 2 — FDLAS event analysis
-- [ ] Detect takeoff roll, rotation, and liftoff.
-- [ ] Detect touchdown and post-contact settling.
-- [ ] Add bounce and pitch-oscillation indicators.
-- [ ] Analyze rollout deceleration.
-- [ ] Add taxi vibration summaries.
-- [ ] Attach detector version, confidence, and data-quality status to each event.
-- [ ] Add regression scenarios for event detectors.
+- [x] Detect takeoff roll, rotation, and liftoff.
+- [x] Detect touchdown and post-contact settling.
+- [x] Add bounce and pitch-oscillation indicators.
+- [x] Analyze rollout deceleration.
+- [x] Add taxi vibration summaries.
+- [x] Attach detector version, confidence, and data-quality status to each event.
+- [x] Add regression scenarios for event detectors. *(Synthetic circuits with known truth, plus one recorded FlightGear circuit.)*
 
 ## Phase 3 — FDLAS analysis and reporting
-- [ ] Define event metrics and report formats for takeoff, touchdown, bounce, and rollout.
+- [x] Define event metrics and report formats for takeoff, touchdown, bounce, and rollout. *(See [event-analysis.md](event-analysis.md); text and JSON reports.)*
 - [ ] Add synchronized plots and event timelines.
 - [ ] Compare repeated runs and aircraft/configuration variants.
 - [ ] Record assumptions, limitations, and data-quality warnings in reports.

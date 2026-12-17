@@ -122,6 +122,75 @@
             "number",
             "null"
           ]
+        },
+        "height_agl_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Height above ground level. Optional, additive in draft v0.1."
+        },
+        "gear": {
+          "type": "array",
+          "description": "Weight-on-wheels per landing-gear unit. Optional, additive in draft v0.1.",
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "wow"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "nose",
+                  "main",
+                  "tail",
+                  "other"
+                ]
+              },
+              "wow": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "compression_norm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "controls": {
+          "type": "object",
+          "description": "Pilot control positions as recorded by the source. Optional, additive in draft v0.1.",
+          "properties": {
+            "throttle_norm": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "flaps_norm": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": true
         }
       },
       "additionalProperties": true
