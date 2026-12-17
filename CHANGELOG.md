@@ -4,6 +4,14 @@ This repository is a fork of JA3297/Open-FOQA that now holds the FDLAS software 
 
 _Started 2026-12-16 under the Mandatory Change Documentation Protocol. Entries before that date were reconstructed from the git history and pull requests; anything marked **(inferred)** was not stated in a commit or PR and should be checked._
 
+## 2026-12-17
+Branch `fdlas-event-analysis` (off `b1ad188`):
+- Reads locked to one folder (owner's choice after SonarCloud's path-traversal finding on PR #1): `telemetry.data_dir()` (`$FDLAS_DATA_DIR`, else `$FG_HOME/Export/fdlas`, else `~/.fgfs/Export/fdlas`), `resolve_in_data_dir()`, and a check in `iter_jsonl()` that refuses any real path outside it. `load_jsonl`/`iter_jsonl` take an optional `root`. The CLI resolves RUN and `--history` in the folder; a bare name is looked up there. Was: any path the user typed. New tests in `tests/test_data_folder.py` (8); 49 tests pass on Python 3.10 to 3.13.
+- Added event analysis: `src/fdlas/telemetry.py` (load JSONL/JSONL.gz, channels, gap and clock-step checks, split at clock resets), `src/fdlas/events.py` (takeoff, landing with bounces/settling/rollout, taxi; detector version, flags and confidence on each event), `src/fdlas/compare.py` (rank an event against the pilot's own history), `src/fdlas/report.py` (text report in kt/ft/fpm), `src/fdlas/__main__.py` (`python -m fdlas analyze|validate`), `src/fdlas/synthetic.py` (deterministic circuits with known truth).
+- Schema: optional `flight_state.height_agl_m`, `flight_state.gear[]`, `flight_state.controls` (additive; still v0.1).
+- Tests: `tests/test_events.py` (15 tests on synthetic circuits) and `tests/test_flightgear_fixture.py` (6 tests on two FlightGear 2020.3 c172p circuits recorded by the mga-fdlas add-on, in `tests/fixtures/`, checked against the add-on's live monitor). 41 tests pass.
+- Docs: `docs/event-analysis.md`, `docs/flightgear-adapter.md`; roadmap, telemetry contract and README updated. `.gitignore` now ignores Python caches and egg-info.
+
 ## 2026-12-16
 - Added CHANGELOG.md, SYSTEM_STATE.md, DECISIONS.md and ROLLBACK.md (documentation only).
 

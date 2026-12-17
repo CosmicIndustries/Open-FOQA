@@ -36,6 +36,16 @@ For physical sensor records, retain sensor model, serial/firmware version, sampl
 
 The existing `quality.clock_uncertainty_ns` remains accepted for compatibility. New producers should use `time.uncertainty_ns` for uncertainty in the source-to-UTC mapping.
 
+## Additive fields in draft v0.1
+
+These optional `flight_state` fields were added for event analysis. They are additive, so the
+schema version stays `0.1`:
+
+- `height_agl_m`: height above ground level.
+- `gear`: one entry per landing-gear unit, `{"index", "role": nose|main|tail|other, "wow"}`, plus
+  optional `compression_norm`. Ground contact for event analysis is any wheel with `wow: true`.
+- `controls`: `throttle_norm` and `flaps_norm` as the source records them (0 to 1).
+
 ## Compatibility policy
 
 A breaking semantic change requires a new schema major version. Additive optional fields may be introduced in a minor version. Consumers must reject unsupported major versions and report unknown optional fields without failing unnecessarily.
