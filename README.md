@@ -50,8 +50,12 @@ applies no hard-landing threshold. See [event-analysis.md](docs/event-analysis.m
 
 ```bash
 python -m fdlas validate run.jsonl
-python -m fdlas analyze run.jsonl --history earlier-runs/ --json report.json
+python -m fdlas analyze run.jsonl --history . --json report.json
 ```
+
+It reads runs only from one folder, the FDLAS data folder: `$FDLAS_DATA_DIR` if set, otherwise
+the add-on's export folder `$FG_HOME/Export/fdlas` (`~/.fgfs/Export/fdlas`). A bare file name is
+looked up there, and a path outside it is refused.
 
 The FlightGear recorder that writes these files is the `mga-fdlas` add-on in
 [fgfs-mga](https://github.com/CosmicIndustries/fgfs-mga); see

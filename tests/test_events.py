@@ -161,7 +161,8 @@ def test_mixed_time_bases_rejected():
         channels_from_records(recs)
 
 
-def test_cli_writes_report_and_json(tmp_path, capsys):
+def test_cli_writes_report_and_json(tmp_path, capsys, monkeypatch):
+    monkeypatch.setenv("FDLAS_DATA_DIR", str(tmp_path))
     hist = tmp_path / "hist"
     hist.mkdir()
     for seed, peak in ((7, 1.2), (8, 1.25)):
@@ -175,4 +176,4 @@ def test_cli_writes_report_and_json(tmp_path, capsys):
     data = json.loads(out.read_text())
     landing = [e for e in data["events"] if e["type"] == "landing"][0]
     assert landing["compared_with_history"]["peak_nz_g"]["rougher_than"] == 2
-    assert len(load_jsonl(runf)) == len(generate(Scenario(seed=9)))   # truncated last line skipped
+    assert len(load_jsonl(runf, root=tmp_path)) == len(generate(Scenario(seed=9)))   # truncated last line skipped

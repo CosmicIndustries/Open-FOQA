@@ -23,3 +23,6 @@ The recorder runs inside FlightGear and installs with the fgfs-mga launcher, so 
 
 ## 2026-12-17: event timing uses source time, not UTC
 FlightGear simulation time (or a device's own clock) times events; UTC only correlates records, as `docs/timekeeping.md` requires.
+
+## 2026-12-17: the analyzer reads from one folder only
+SonarCloud rated PR #1's new code C for security because `iter_jsonl()` opened whatever path was typed on the command line. The owner chose to lock reads to one folder instead of accepting the finding. The folder is the add-on's export folder by default, so normal use needs no setup; `FDLAS_DATA_DIR` points it elsewhere (for example a hardware logger's card) while keeping a single folder. Report output (`--json`) is not limited.

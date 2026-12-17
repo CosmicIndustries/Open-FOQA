@@ -1,5 +1,9 @@
 """Command line: ``python -m fdlas analyze RUN.jsonl [--history DIR] [--json OUT]``
-and ``python -m fdlas validate RUN.jsonl``."""
+and ``python -m fdlas validate RUN.jsonl``.
+
+Runs and the history folder are read only from the FDLAS data folder (``telemetry.data_dir``):
+``$FDLAS_DATA_DIR``, else ``$FG_HOME/Export/fdlas``, else ``~/.fgfs/Export/fdlas``. A bare file
+name is looked up there."""
 
 from __future__ import annotations
 
@@ -12,7 +16,8 @@ from . import __version__
 from .compare import rank
 from .events import ALGORITHM, DetectorConfig, detect
 from .report import text_report
-from .telemetry import TelemetryError, channels_from_records, load_jsonl, split_at_clock_steps, validate_records
+from .telemetry import (TelemetryError, channels_from_records, data_dir, load_jsonl, resolve_in_data_dir,
+                        split_at_clock_steps, validate_records)
 
 
 def analyze_file(path, cfg=None):
@@ -37,18 +42,22 @@ def _history(paths, skip):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="fdlas", description="FDLAS event analysis")
+    ap = argparse.ArgumentParser(prog="fdlas", description="FDLAS event analysis",
+                                 epilog=f"Reads runs only from the FDLAS data folder, now {data_dir()}.")
     ap.add_argument("--version", action="version", version=f"fdlas {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("analyze", help="find takeoffs, landings, bounces, rollouts and taxi stretches")
-    a.add_argument("run", type=Path)
-    a.add_argument("--history", type=Path, help="folder of earlier .jsonl runs to compare against")
+    a.add_argument("run", type=Path, help="a run in the FDLAS data folder (a bare name is looked up there)")
+    a.add_argument("--history", type=Path, help="folder of earlier .jsonl runs to compare against, inside the data folder")
     a.add_argument("--json", type=Path, help="write the events and comparisons here")
     v = sub.add_parser("validate", help="check records against the v0.1 schema")
-    v.add_argument("run", type=Path)
+    v.add_argument("run", type=Path, help="a run in the FDLAS data folder")
     args = ap.parse_args(argv)
 
     try:
+        args.run = resolve_in_data_dir(args.run)
+        if args.cmd == "analyze" and args.history:
+            args.history = resolve_in_data_dir(args.history)
         if args.cmd == "validate":
             errs = validate_records(load_jsonl(args.run))
             print("\n".join(errs) if errs else f"{args.run}: all records valid")

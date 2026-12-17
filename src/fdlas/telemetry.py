@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Iterator
@@ -31,16 +32,53 @@ class TelemetryError(ValueError):
 
 # ------------------------------------------------------------------ reading
 
-def iter_jsonl(path: str | Path) -> Iterator[dict]:
-    """Yield records from a JSON Lines file (``.jsonl`` or ``.jsonl.gz``). A last line cut short (a recorder killed mid-write)
-    is skipped; any other unreadable line is an error."""
-    p = Path(path)
-    if p.suffix == ".gz":
+DATA_DIR_ENV = "FDLAS_DATA_DIR"
+
+
+def data_dir() -> Path:
+    """The one folder the analyzer reads runs from.
+
+    ``$FDLAS_DATA_DIR`` when set; otherwise the folder the FlightGear add-on writes to,
+    ``$FG_HOME/Export/fdlas``, with ``FG_HOME`` defaulting to ``~/.fgfs`` as in fgfs-mga."""
+    env = os.environ.get(DATA_DIR_ENV)
+    if env:
+        return Path(os.path.realpath(os.path.expanduser(env)))
+    fg_home = os.environ.get("FG_HOME") or os.path.join(os.path.expanduser("~"), ".fgfs")
+    return Path(os.path.realpath(os.path.join(fg_home, "Export", "fdlas")))
+
+
+def _outside(path, base: str) -> TelemetryError:
+    return TelemetryError(f"{path}: outside the FDLAS data folder {base} (the analyzer reads only "
+                          f"from there; set {DATA_DIR_ENV} to use another folder)")
+
+
+def resolve_in_data_dir(path: str | Path, root: str | Path | None = None) -> Path:
+    """Return ``path`` as a real path inside the data folder, or raise ``TelemetryError``.
+
+    A bare or relative name is looked up inside the folder. Absolute paths, ``..`` and symlinks
+    are followed first, and the result must still be inside the folder."""
+    base = os.path.realpath(str(root) if root is not None else str(data_dir()))
+    full = os.path.realpath(os.path.join(base, os.path.expanduser(str(path))))
+    if full != base and not full.startswith(base + os.sep):
+        raise _outside(path, base)
+    return Path(full)
+
+
+def iter_jsonl(path: str | Path, root: str | Path | None = None) -> Iterator[dict]:
+    """Yield records from a JSON Lines file (``.jsonl`` or ``.jsonl.gz``) inside the data folder
+    (see ``data_dir``; ``root`` overrides it). A last line cut short (a recorder killed
+    mid-write) is skipped; any other unreadable line is an error."""
+    base = os.path.realpath(str(root) if root is not None else str(data_dir()))
+    full = os.path.realpath(os.path.join(base, os.path.expanduser(str(path))))
+    if not full.startswith(base + os.sep):
+        raise _outside(path, base)
+    if full.endswith(".gz"):
         import gzip
-        with gzip.open(p, "rt", encoding="utf-8") as f:
+        with gzip.open(full, "rt", encoding="utf-8") as f:
             lines = f.read().splitlines()
     else:
-        lines = p.read_text(encoding="utf-8").splitlines()
+        with open(full, encoding="utf-8") as f:
+            lines = f.read().splitlines()
     for n, line in enumerate(lines, 1):
         line = line.strip()
         if not line:
@@ -53,8 +91,8 @@ def iter_jsonl(path: str | Path) -> Iterator[dict]:
             raise TelemetryError(f"{path}:{n}: not JSON ({e.msg})") from None
 
 
-def load_jsonl(path: str | Path) -> list[dict]:
-    return list(iter_jsonl(path))
+def load_jsonl(path: str | Path, root: str | Path | None = None) -> list[dict]:
+    return list(iter_jsonl(path, root))
 
 
 def schema_validator():

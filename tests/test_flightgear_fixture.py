@@ -19,7 +19,7 @@ FIX = Path(__file__).resolve().parent / "fixtures"
 
 
 def events(name):
-    ch = channels_from_records(load_jsonl(FIX / name))
+    ch = channels_from_records(load_jsonl(FIX / name, root=FIX))
     out = []
     for part in split_at_clock_steps(ch):
         out.extend(detect(part))
@@ -40,7 +40,7 @@ def v(ev, k):
                                   "fg2020.3-c172p-circuit-nose-first.jsonl.gz"])
 def test_recordings_follow_the_schema(name):
     pytest.importorskip("jsonschema")
-    assert validate_records(load_jsonl(FIX / name)) == []
+    assert validate_records(load_jsonl(FIX / name, root=FIX)) == []
 
 
 def test_flightgear_accelerations_are_frd_specific_force():

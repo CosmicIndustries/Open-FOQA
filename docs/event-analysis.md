@@ -7,8 +7,20 @@ records (`flight_state.gear[].role`), not from an aircraft table.
 ```bash
 python -m fdlas validate run.jsonl                       # schema check
 python -m fdlas analyze run.jsonl                        # text report
-python -m fdlas analyze run.jsonl --history runs/ --json report.json
+python -m fdlas analyze run.jsonl --history . --json report.json
 ```
+
+## Where it reads from
+
+The analyzer opens runs only inside the FDLAS data folder:
+
+1. `$FDLAS_DATA_DIR`, if set;
+2. otherwise `$FG_HOME/Export/fdlas`, the folder the mga-fdlas add-on writes to;
+3. otherwise `~/.fgfs/Export/fdlas` (the `FG_HOME` that fgfs-mga uses).
+
+A bare or relative name (`run.jsonl`, `.` for `--history`) is looked up in that folder. Absolute
+paths, `..` and symlinks are followed first, and the result must still be inside the folder, or
+the command stops with "outside the FDLAS data folder" (exit 2). `--json` output can go anywhere.
 
 `--history` compares each event with the same kind of event in the other `.jsonl` files in that
 folder ("rougher than 7 of 9"). That is the only severity judgement FDLAS makes.
